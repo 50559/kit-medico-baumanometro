@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego de Memoria</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f8fb;
+    text-align:center;
+    padding:20px;
+}
+
+section{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+    font-size:20px;
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#4a90e2;
+    color:white;
+    cursor:pointer;
+}
+
+input, select{
+    font-size:20px;
+    padding:10px;
+    margin:10px;
+}
+
+#numeroMostrar{
+    font-size:60px;
+    color:#2c5f8a;
+}
+
+#mensaje{
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+
+<h2>🧠 Juego de Memoria</h2>
+
+<p>Memoriza el número antes de que desaparezca.</p>
+
+<label for="tiempo">Tiempo para memorizar:</label>
+
+<select id="tiempo">
+    <option value="3000">3 segundos</option>
+    <option value="5000" selected>5 segundos</option>
+    <option value="8000">8 segundos</option>
+    <option value="10000">10 segundos</option>
+    <option value="15000">15 segundos</option>
+</select>
+
+<br>
+
+<h1 id="numeroMostrar">----</h1>
+
+<button onclick="nuevoNumero()">
+Generar Número
+</button>
+
+<br><br>
+
+<input
+id="respuesta"
+type="text"
+placeholder="Escribe el número">
+
+<button onclick="verificar()">
+Comprobar
+</button>
+
+<p id="mensaje"></p>
+
+</section>
+
+<script>
+
+let numeroActual = "";
+
+function nuevoNumero(){
+
+    numeroActual =
+        Math.floor(1000 + Math.random() * 9000).toString();
+
+    document.getElementById("numeroMostrar").innerText =
+        numeroActual;
+
+    document.getElementById("respuesta").value = "";
+    document.getElementById("mensaje").innerText = "";
+
+    let tiempo =
+        parseInt(document.getElementById("tiempo").value);
+
+    setTimeout(function(){
+
+        if(
+            document.getElementById("numeroMostrar").innerText
+            === numeroActual
+        ){
+            document.getElementById("numeroMostrar").innerText =
+                "????";
+        }
+
+    }, tiempo);
+}
+
+function verificar(){
+
+    let respuesta =
+        document.getElementById("respuesta").value;
+
+    if(respuesta === numeroActual){
+
+        document.getElementById("mensaje").innerText =
+            "✅ ¡Correcto!";
+
+    }else{
+
+        document.getElementById("mensaje").innerText =
+            "❌ Incorrecto. El número era: " + numeroActual;
+    }
+}
+
+</script>
